@@ -1,0 +1,817 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b27">
+  <meta name="description" content="Professional personal websites and digital portfolios. Turn your CV into your digital identity with PROFOLIO.">
+  <title>PROFOLIO | Your Digital Identity</title>
+
+  <style>
+    :root {
+      --green: #102b27;
+      --green-light: #1c443b;
+      --cream: #f5f3ed;
+      --white: #ffffff;
+      --muted: #69766f;
+      --accent: #c8ddce;
+      --border: #e5e8e2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--white);
+      color: var(--green);
+      line-height: 1.65;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .logo span { color: #789b83; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: #789b83; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      background: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--green);
+      color: white;
+      padding: 13px 22px;
+      border-radius: 7px;
+      font-weight: 700;
+      transition: .2s;
+      border: 1px solid var(--green);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--green-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-light {
+      background: transparent;
+      color: var(--green);
+    }
+
+    .btn-light:hover { color: white; }
+
+    .hero {
+      background: var(--cream);
+      padding: 100px 0 90px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .eyebrow {
+      color: #658a70;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 5.5vw, 66px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 510px;
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-note {
+      margin-top: 25px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .preview {
+      background: white;
+      border: 1px solid #e3e7e0;
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 25px 70px rgba(16,43,39,.13);
+      transform: rotate(2deg);
+    }
+
+    .preview-top {
+      display: flex;
+      gap: 6px;
+      padding: 5px 5px 14px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d6ddd6;
+    }
+
+    .preview-screen {
+      min-height: 340px;
+      border-radius: 9px;
+      background: #edf2ec;
+      padding: 27px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .preview-tag {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #658a70;
+      font-weight: bold;
+    }
+
+    .preview-screen h2 {
+      font-size: 35px;
+      line-height: 1.15;
+      margin: 14px 0;
+    }
+
+    .preview-screen p {
+      font-size: 13px;
+      margin: 0 0 20px;
+    }
+
+    .preview-line {
+      height: 7px;
+      background: #d6e1d5;
+      border-radius: 10px;
+      margin: 7px 0;
+      width: 85%;
+    }
+
+    .preview-line.short { width: 55%; }
+
+    section { padding: 85px 0; }
+
+    .section-heading {
+      max-width: 620px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.2;
+      margin-bottom: 13px;
+    }
+
+    .section-heading p { color: var(--muted); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      background: white;
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--cream);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      margin-bottom: 22px;
+    }
+
+    .service-card h3 { margin-bottom: 10px; font-size: 19px; }
+    .service-card p { color: var(--muted); font-size: 14px; }
+
+    .work { background: var(--cream); }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .work-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .work-image {
+      height: 180px;
+      background: linear-gradient(135deg, #173b32, #9bb9a1);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .work-info { padding: 20px; }
+    .work-info h3 { margin-bottom: 5px; }
+    .work-info p { color: var(--muted); font-size: 13px; }
+
+    .sample-note {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--green);
+      background: var(--cream);
+    }
+
+    .price-card h3 { font-size: 20px; }
+
+    .price {
+      font-size: 38px;
+      font-weight: 800;
+      margin: 15px 0;
+    }
+
+    .price small {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .price-card ul {
+      list-style: none;
+      margin: 15px 0 25px;
+      flex: 1;
+    }
+
+    .price-card li {
+      padding: 7px 0;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-card li::before {
+      content: "✓";
+      color: #648c70;
+      font-weight: bold;
+      margin-right: 9px;
+    }
+
+    .process { background: var(--cream); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      border-top: 2px solid #9bb9a1;
+      padding-top: 18px;
+    }
+
+    .step span {
+      color: #72917a;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .step h3 { margin: 8px 0; font-size: 17px; }
+    .step p { font-size: 13px; color: var(--muted); }
+
+    .cta {
+      background: var(--green);
+      color: white;
+      text-align: center;
+      padding: 75px 20px;
+    }
+
+    .cta h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      color: #c8d8ce;
+      margin-bottom: 25px;
+    }
+
+    .cta .btn {
+      background: white;
+      color: var(--green);
+      border-color: white;
+    }
+
+    footer {
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    [dir="rtl"] { text-align: right; }
+    [dir="rtl"] .nav-links { direction: rtl; }
+    [dir="rtl"] .price-card li::before { margin-right: 0; margin-left: 9px; }
+
+    @media(max-width: 800px) {
+      .nav-links { display: none; }
+      .hero { padding: 65px 0; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .services-grid, .work-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .preview { transform: none; }
+    }
+
+    @media(max-width: 480px) {
+      nav { height: 65px; }
+      .logo { font-size: 21px; }
+      .nav-actions .btn { display: none; }
+      .hero-buttons .btn { width: 100%; }
+      .steps { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      section { padding: 65px 0; }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#">PROF<span>O</span>LIO</a>
+
+      <div class="nav-links">
+        <a href="#services" data-en="Services" data-ar="خدماتنا">Services</a>
+        <a href="#work" data-en="Our Work" data-ar="أعمالنا">Our Work</a>
+        <a href="#pricing" data-en="Pricing" data-ar="الأسعار">Pricing</a>
+        <a href="#process" data-en="How It Works" data-ar="كيف نعمل">How It Works</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="lang" onclick="toggleLanguage()">عربي</button>
+        <a href="#contact" class="btn" data-en="Get Started" data-ar="ابدأ الآن">Get Started</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow" data-en="YOUR DIGITAL IDENTITY" data-ar="هويتك الرقمية">YOUR DIGITAL IDENTITY</div>
+
+        <h1 data-en="Your Experience Deserves a Better Showcase."
+            data-ar="خبراتك تستحق أن تظهر بصورة أفضل.">
+          Your Experience Deserves a Better Showcase.
+        </h1>
+
+        <p data-en="Turn your CV into a professional personal website. Showcase your experience, achievements and skills with a digital presence that sets you apart."
+           data-ar="حوّل سيرتك الذاتية إلى موقع شخصي احترافي. اعرض خبراتك وإنجازاتك ومهاراتك بهوية رقمية تميزك.">
+          Turn your CV into a professional personal website. Showcase your experience, achievements and skills with a digital presence that sets you apart.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#pricing" class="btn" data-en="Explore Packages" data-ar="اكتشف الباقات">Explore Packages</a>
+          <a href="#work" class="btn btn-light" data-en="View Examples" data-ar="شاهد النماذج">View Examples</a>
+        </div>
+
+        <div class="hero-note" data-en="Personal Websites · Digital Portfolios · Professional Branding"
+             data-ar="مواقع شخصية · معارض أعمال · هوية مهنية">
+          Personal Websites · Digital Portfolios · Professional Branding
+        </div>
+      </div>
+
+      <div class="preview">
+        <div class="preview-top">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <div class="preview-screen">
+          <div class="preview-tag">PERSONAL PORTFOLIO</div>
+          <h2>Build Your<br>Digital Identity.</h2>
+          <p>Show the world what makes you different.</p>
+          <div class="preview-line"></div>
+          <div class="preview-line short"></div>
+          <div class="preview-line"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow" data-en="WHAT WE DO" data-ar="ماذا نقدم">WHAT WE DO</div>
+        <h2 data-en="A professional presence, built around you."
+            data-ar="حضور احترافي مصمم ليعبر عنك.">
+          A professional presence, built around you.
+        </h2>
+        <p data-en="We create digital experiences that help professionals and businesses present their value clearly."
+           data-ar="نصمم تجارب رقمية تساعد المهنيين والشركات على عرض قيمتهم بصورة واضحة.">
+          We create digital experiences that help professionals and businesses present their value clearly.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon">◎</div>
+          <h3 data-en="Personal Websites" data-ar="المواقع الشخصية">Personal Websites</h3>
+          <p data-en="Present your CV, experience, education and contact details in one professional link."
+             data-ar="اعرض سيرتك الذاتية وخبراتك وتعليمك وبيانات التواصل في رابط احترافي واحد.">
+            Present your CV, experience, education and contact details in one professional link.
+          </p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">▤</div>
+          <h3 data-en="Digital Portfolios" data-ar="معارض الأعمال الرقمية">Digital Portfolios</h3>
+          <p data-en="Showcase your projects, achievements and skills with a portfolio tailored to your career."
+             data-ar="اعرض مشاريعك وإنجازاتك ومهاراتك في معرض أعمال يناسب مسارك المهني.">
+            Showcase your projects, achievements and skills with a portfolio tailored to your career.
+          </p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">✧</div>
+          <h3 data-en="Professional Branding" data-ar="الهوية المهنية">Professional Branding</h3>
+          <p data-en="Build a consistent online identity for your personal brand or business."
+             data-ar="ابنِ هوية رقمية متناسقة لعلامتك الشخصية أو لنشاطك التجاري.">
+            Build a consistent online identity for your personal brand or business.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow" data-en="PORTFOLIO CONCEPTS" data-ar="نماذج التصميم">PORTFOLIO CONCEPTS</div>
+        <h2 data-en="Different careers. Different stories."
+            data-ar="مهن مختلفة، وقصص تستحق العرض.">
+          Different careers. Different stories.
+        </h2>
+        <p data-en="A preview of the types of digital portfolios we can create for different professionals."
+           data-ar="نماذج توضيحية لأنواع معارض الأعمال الرقمية التي يمكننا تصميمها لمختلف التخصصات.">
+          A preview of the types of digital portfolios we can create for different professionals.
+        </p>
+      </div>
+
+      <div class="work-grid">
+        <article class="work-card">
+          <div class="work-image">HR PROFILE</div>
+          <div class="work-info">
+            <h3 data-en="Human Resources" data-ar="الموارد البشرية">Human Resources</h3>
+            <p data-en="A professional profile for HR specialists and managers."
+               data-ar="ملف مهني لمختصي ومديري الموارد البشرية.">
+              A professional profile for HR specialists and managers.
+            </p>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-image">FINANCE</div>
+          <div class="work-info">
+            <h3 data-en="Accounting & Finance" data-ar="المحاسبة والمالية">Accounting & Finance</h3>
+            <p data-en="A clear showcase of financial expertise and achievements."
+               data-ar="عرض واضح للخبرات والإنجازات المالية.">
+              A clear showcase of financial expertise and achievements.
+            </p>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-image">EXECUTIVE</div>
+          <div class="work-info">
+            <h3 data-en="Business Leadership" data-ar="إدارة الأعمال">Business Leadership</h3>
+            <p data-en="An executive digital identity for leaders and consultants."
+               data-ar="هوية رقمية تنفيذية للقادة والاستشاريين.">
+              An executive digital identity for leaders and consultants.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <p class="sample-note" data-en="Illustrative concepts. Client projects will be added with permission."
+         data-ar="هذه نماذج توضيحية. ستتم إضافة أعمال العملاء بعد الحصول على موافقتهم.">
+        Illustrative concepts. Client projects will be added with permission.
+      </p>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow" data-en="SIMPLE PRICING" data-ar="أسعار واضحة">SIMPLE PRICING</div>
+        <h2 data-en="Choose the right portfolio for you."
+            data-ar="اختر الباقة المناسبة لك.">
+          Choose the right portfolio for you.
+        </h2>
+        <p data-en="Straightforward packages to help you build your online presence."
+           data-ar="باقات واضحة تساعدك على بناء حضورك الرقمي.">
+          Straightforward packages to help you build your online presence.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <h3>Starter</h3>
+          <div class="price">199 <small>SAR</small></div>
+          <p data-en="A simple professional introduction."
+             data-ar="تعريف مهني بسيط واحترافي.">A simple professional introduction.</p>
+          <ul>
+            <li data-en="One-page website" data-ar="موقع من صفحة واحدة">One-page website</li>
+            <li data-en="Responsive design" data-ar="متوافق مع الجوال">Responsive design</li>
+            <li data-en="Contact links" data-ar="روابط التواصل">Contact links</li>
+            <li data-en="One revision" data-ar="تعديل واحد">One revision</li>
+          </ul>
+          <a class="btn btn-light order-btn" href="#contact" data-plan="Starter">Choose Starter</a>
+        </article>
+
+        <article class="price-card featured">
+          <h3>Professional</h3>
+          <div class="price">399 <small>SAR</small></div>
+          <p data-en="A complete professional portfolio."
+             data-ar="معرض أعمال مهني متكامل.">A complete professional portfolio.</p>
+          <ul>
+            <li data-en="Custom sections" data-ar="أقسام مخصصة">Custom sections</li>
+            <li data-en="Arabic and English" data-ar="العربية والإنجليزية">Arabic and English</li>
+            <li data-en="Experience and achievements" data-ar="الخبرات والإنجازات">Experience and achievements</li>
+            <li data-en="Social media links" data-ar="روابط التواصل الاجتماعي">Social media links</li>
+            <li data-en="Two revisions" data-ar="تعديلان">Two revisions</li>
+          </ul>
+          <a class="btn order-btn" href="#contact" data-plan="Professional">Choose Professional</a>
+        </article>
+
+        <article class="price-card">
+          <h3>Executive</h3>
+          <div class="price">699 <small>SAR</small></div>
+          <p data-en="A tailored digital identity."
+             data-ar="هوية رقمية مصممة خصيصاً لك.">A tailored digital identity.</p>
+          <ul>
+            <li data-en="Custom design" data-ar="تصميم مخصص">Custom design</li>
+            <li data-en="Portfolio and projects" data-ar="معرض أعمال ومشاريع">Portfolio and projects</li>
+            <li data-en="Arabic and English" data-ar="العربية والإنجليزية">Arabic and English</li>
+            <li data-en="Domain setup assistance" data-ar="المساعدة في إعداد الدومين">Domain setup assistance</li>
+            <li data-en="Three revisions" data-ar="ثلاثة تعديلات">Three revisions</li>
+          </ul>
+          <a class="btn btn-light order-btn" href="#contact" data-plan="Executive">Choose Executive</a>
+        </article>
+      </div>
+      <p class="sample-note" data-en="Domain registration, paid hosting and additional services are quoted separately where required."
+         data-ar="تسجيل الدومين والاستضافة المدفوعة والخدمات الإضافية تُحسب بشكل منفصل عند الحاجة.">
+        Domain registration, paid hosting and additional services are quoted separately where required.
+      </p>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow" data-en="OUR PROCESS" data-ar="طريقة العمل">OUR PROCESS</div>
+        <h2 data-en="Simple from start to launch."
+            data-ar="خطوات بسيطة حتى إطلاق موقعك.">
+          Simple from start to launch.
+        </h2>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span>01</span>
+          <h3 data-en="Share Your Details" data-ar="أرسل بياناتك">Share Your Details</h3>
+          <p data-en="Send your CV, information and preferred style."
+             data-ar="أرسل سيرتك الذاتية وبياناتك والتصميم المفضل.">
+            Send your CV, information and preferred style.
+          </p>
+        </div>
+        <div class="step">
+          <span>02</span>
+          <h3 data-en="Choose Your Package" data-ar="اختر باقتك">Choose Your Package</h3>
+          <p data-en="Select the package that fits your needs."
+             data-ar="اختر الباقة التي تناسب احتياجاتك.">
+            Select the package that fits your needs.
+          </p>
+        </div>
+        <div class="step">
+          <span>03</span>
+          <h3 data-en="Review Your Website" data-ar="راجع موقعك">Review Your Website</h3>
+          <p data-en="Review the design and request included changes."
+             data-ar="راجع التصميم واطلب التعديلات المتفق عليها.">
+            Review the design and request included changes.
+          </p>
+        </div>
+        <div class="step">
+          <span>04</span>
+          <h3 data-en="Go Live" data-ar="أطلق موقعك">Go Live</h3>
+          <p data-en="Receive your website link and share it."
+             data-ar="استلم رابط موقعك وشاركه مع الآخرين.">
+            Receive your website link and share it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="container">
+      <div class="eyebrow" style="color:#c8ddce"
+           data-en="LET'S BUILD YOUR DIGITAL IDENTITY"
+           data-ar="لنصمم هويتك الرقمية">
+        LET'S BUILD YOUR DIGITAL IDENTITY
+      </div>
+      <h2 data-en="Ready to stand out?"
+          data-ar="جاهز لتكون أكثر تميزاً؟">
+        Ready to stand out?
+      </h2>
+      <p data-en="Let's create a professional website that tells your story."
+         data-ar="لنصمم موقعاً احترافياً يعرض قصتك وخبراتك.">
+        Let's create a professional website that tells your story.
+      </p>
+      <a class="btn" id="whatsapp-link" href="#"
+         target="_blank" rel="noopener"
+         data-en="Contact Us on WhatsApp"
+         data-ar="تواصل معنا عبر واتساب">
+        Contact Us on WhatsApp
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <a class="logo" href="#">PROF<span>O</span>LIO</a>
+    <p>© <span id="year"></span> PROFOLIO. All rights reserved.</p>
+    <p data-en="Your Career. Your Digital Identity."
+       data-ar="مسيرتك المهنية. هويتك الرقمية.">
+      Your Career. Your Digital Identity.
+    </p>
+  </div>
+</footer>
+
+<script>
+  let currentLanguage = "en";
+
+  function toggleLanguage() {
+    currentLanguage = currentLanguage === "en" ? "ar" : "en";
+
+    document.documentElement.lang = currentLanguage;
+    document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-en]").forEach(element => {
+      element.textContent = element.dataset[currentLanguage];
+    });
+
+    document.querySelector(".lang").textContent =
+      currentLanguage === "en" ? "عربي" : "English";
+
+    document.querySelectorAll(".order-btn").forEach(button => {
+      const plan = button.dataset.plan;
+      button.textContent = currentLanguage === "ar"
+        ? "اطلب باقة " + (
+            plan === "Starter" ? "البداية" :
+            plan === "Professional" ? "الاحترافية" : "التنفيذية"
+          )
+        : "Choose " + plan;
+    });
+  }
+
+  // Replace with your official WhatsApp number, including country code.
+  // Example format: 9665XXXXXXXX (digits only, no + or spaces).
+  const WHATSAPP_NUMBER = "9665XXXXXXXX";
+
+  function openWhatsApp(message) {
+    if (WHATSAPP_NUMBER.includes("X")) {
+      alert("WhatsApp number is not configured yet. Please contact us through our website setup.");
+      return;
+    }
+    window.open(
+      "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message),
+      "_blank"
+    );
+  }
+
+  document.getElementById("whatsapp-link").addEventListener("click", function(event) {
+    event.preventDefault();
+    const message = currentLanguage === "ar"
+      ? "مرحباً PROFOLIO، أرغب في الاستفسار عن تصميم موقع شخصي."
+      : "Hello PROFOLIO, I would like to inquire about a personal website.";
+    openWhatsApp(message);
+  });
+
+  document.querySelectorAll(".order-btn").forEach(button => {
+    button.addEventListener("click", function(event) {
+      event.preventDefault();
+      const plan = this.dataset.plan;
+      const message = currentLanguage === "ar"
+        ? "مرحباً PROFOLIO، أرغب في طلب باقة " + plan + "."
+        : "Hello PROFOLIO, I am interested in the " + plan + " package.";
+      openWhatsApp(message);
+    });
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
